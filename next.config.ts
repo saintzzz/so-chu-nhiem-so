@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
+  experimental: {
+    agentUpgrade: "security",
+  },
   // CR-082: /guides* proxy sang deployment vieschool-content (SEO content
   // tach repo). vercel.json rewrites khong hoat dong voi nextjs framework.
   async rewrites() {

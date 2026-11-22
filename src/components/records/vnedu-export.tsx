@@ -28,7 +28,7 @@ const FORMATS: Record<
   { label: string; desc: string; headers: readonly string[]; toRow: (s: VneduStudent, i: number, clsName: string) => string[]; file: string }
 > = {
   vnedu: {
-    label: "Mẫu 1 vnEdu (26 cột)",
+    label: "vnEdu (mẫu 1)",
     desc: "File xlsx đúng mẫu-1 vnEdu - import ngược vào vnEdu hoặc nộp lên CSDL ngành csdl.moet.gov.vn",
     headers: VNEDU_MAU1_HEADERS,
     toRow: toVneduRow,
@@ -42,7 +42,7 @@ const FORMATS: Record<
     file: "smas_danh_sach",
   },
   qlgd: {
-    label: "CSDL ngành / Quảng Ích (QLGD)",
+    label: "CSDL ngành Bộ GD&ĐT (QLGD)",
     desc: "File theo mẫu 4.1.2 'Nhập danh sách học sinh từ excel' của cổng CSDL ngành (hsdttruong.qlgd.edu.vn / truong.csdl.moet.gov.vn) - có Mã lớp, danh mục chuẩn",
     headers: QLGD_HEADERS,
     toRow: (s, i, clsName) => toQlgdRow(s, i, clsName),
@@ -153,28 +153,21 @@ export function VneduExport({
         Cột &quot;Mã VEMIS&quot; = mã định danh ngành 20 ký tự (TT 26/2019).
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
-        <select
-          className="rounded-md border border-border bg-background px-3 py-1.5 text-sm"
-          value={classId}
-          onChange={(e) => setClassId(e.target.value)}
-        >
-          {classes.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name} ({c.students.length} HS)
-            </option>
-          ))}
-        </select>
-        <select
-          className="rounded-md border border-border bg-background px-3 py-1.5 text-sm"
-          value={format}
-          onChange={(e) => setFormat(e.target.value as ExportFormat)}
-        >
-          {(Object.keys(FORMATS) as ExportFormat[]).map((f) => (
-            <option key={f} value={f}>
-              {FORMATS[f].label}
-            </option>
-          ))}
-        </select>
+        <label className="flex items-center gap-2 text-sm">
+          <span className="text-muted-foreground">Lớp</span>
+          <select
+            aria-label="Chọn lớp để xuất"
+            className="rounded-md border border-border bg-background px-3 py-1.5 text-sm"
+            value={classId}
+            onChange={(e) => setClassId(e.target.value)}
+          >
+            {classes.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name} ({c.students.length} HS)
+              </option>
+            ))}
+          </select>
+        </label>
         <Button
           variant="outline"
           onClick={exportFile}
@@ -183,7 +176,37 @@ export function VneduExport({
           <FileSpreadsheet /> {busy ? "Đang xuất..." : "Xuất file"}
         </Button>
       </div>
+      <div
+        role="radiogroup"
+        aria-label="Định dạng file xuất"
+        className="mt-3 flex flex-wrap gap-2"
+      >
+        {(Object.keys(FORMATS) as ExportFormat[]).map((f) => {
+          const active = f === format;
+          return (
+            <button
+              key={f}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              onClick={() => setFormat(f)}
+              className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
+                active
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-background text-foreground hover:bg-muted"
+              }`}
+            >
+              {FORMATS[f].label}
+            </button>
+          );
+        })}
+      </div>
       <p className="mt-2 text-xs text-muted-foreground">{fmt.desc}</p>
+      {cls && cls.students.length === 0 && (
+        <p className="mt-2 text-sm text-muted-foreground">
+          Lớp {cls.name} chưa có học sinh - không có dữ liệu để xuất.
+        </p>
+      )}
     </div>
   );
 }

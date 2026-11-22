@@ -111,8 +111,10 @@ export default async function RecordsUploadPage() {
         <h2 className="text-base font-semibold">Hướng dẫn định dạng file</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
           <li>
-            File Excel (.xlsx) hoặc CSV (UTF-8), dòng đầu là dòng tiêu đề. Các
-            cột nhận diện được:{" "}
+            File Excel (.xlsx) hoặc CSV (UTF-8). Chấp nhận luôn file xuất từ
+            vnEdu / SMAS / CSDL ngành - hệ thống tự bỏ qua các dòng tiêu đề
+            trường/lớp phía trên và tìm dòng tiêu đề cột. Các cột nhận diện
+            được:{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">
               code, full_name, dob, gender
             </code>{" "}

@@ -954,10 +954,15 @@ export function GradesEditor({
       "h-8 w-full min-w-16 rounded-lg border border-border bg-background px-2 text-sm outline-none focus:border-ring",
       bad && "border-destructive",
     );
-  const levelSelect = (value: Level, onChange: (v: Level) => void) => (
+  const levelSelect = (
+    value: Level,
+    onChange: (v: Level) => void,
+    label?: string,
+  ) => (
     <select
       value={value}
       onChange={(e) => onChange(e.target.value as Level)}
+      aria-label={label}
       className="h-8 rounded-lg border border-border bg-background px-1.5 text-sm outline-none focus:border-ring"
     >
       {(["", "T", "H", "C"] as Level[]).map((l) => (
@@ -1114,13 +1119,16 @@ export function GradesEditor({
               {isTh ? (
                 <>
                   <td>
-                    {levelSelect(c.levelGk, (v) =>
-                      setCell(s.id, { levelGk: v }),
+                    {levelSelect(
+                      c.levelGk,
+                      (v) => setCell(s.id, { levelGk: v }),
+                      `Mức giữa kỳ của ${s.full_name}`,
                     )}
                   </td>
                   <td>
                     <AutoGrowTextarea
                       bare
+                      aria-label={`Nhận xét giữa kỳ của ${s.full_name}`}
                       value={c.commentGk}
                       onChange={(e) =>
                         setCell(s.id, { commentGk: e.target.value })
@@ -1129,8 +1137,10 @@ export function GradesEditor({
                     />
                   </td>
                   <td>
-                    {levelSelect(c.levelCk, (v) =>
-                      setCell(s.id, { levelCk: v }),
+                    {levelSelect(
+                      c.levelCk,
+                      (v) => setCell(s.id, { levelCk: v }),
+                      `Mức cuối kỳ của ${s.full_name}`,
                     )}
                   </td>
                   <td>
@@ -1141,12 +1151,14 @@ export function GradesEditor({
                       step={0.5}
                       value={c.ktdk}
                       onChange={(e) => setCell(s.id, { ktdk: e.target.value })}
+                      aria-label={`Điểm kiểm tra định kỳ của ${s.full_name}`}
                       className={cn(inputCls(invalid), "w-20")}
                     />
                   </td>
                   <td>
                     <AutoGrowTextarea
                       bare
+                      aria-label={`Nhận xét cuối kỳ của ${s.full_name}`}
                       value={c.commentCk}
                       onChange={(e) =>
                         setCell(s.id, { commentCk: e.target.value })
@@ -1168,6 +1180,7 @@ export function GradesEditor({
                         onChange={(e) =>
                           setTxScore(s.id, col.id, e.target.value)
                         }
+                        aria-label={`Điểm ${TX_KIND_LABEL[col.kind]} ${txCols.filter((x) => x.kind === col.kind).indexOf(col) + 1} của ${s.full_name}`}
                         className={cn(
                           inputCls(
                             invalid &&
@@ -1186,6 +1199,7 @@ export function GradesEditor({
                       step={0.5}
                       value={c.gk}
                       onChange={(e) => setCell(s.id, { gk: e.target.value })}
+                      aria-label={`Điểm giữa kỳ của ${s.full_name}`}
                       className={cn(inputCls(false), "w-20")}
                     />
                   </td>
@@ -1197,6 +1211,7 @@ export function GradesEditor({
                       step={0.5}
                       value={c.ck}
                       onChange={(e) => setCell(s.id, { ck: e.target.value })}
+                      aria-label={`Điểm cuối kỳ của ${s.full_name}`}
                       className={cn(inputCls(false), "w-20")}
                     />
                   </td>
@@ -1206,6 +1221,7 @@ export function GradesEditor({
                   <td>
                     <AutoGrowTextarea
                       bare
+                      aria-label={`Nhận xét của ${s.full_name}`}
                       value={c.commentCk}
                       onChange={(e) =>
                         setCell(s.id, { commentCk: e.target.value })
@@ -1224,6 +1240,7 @@ export function GradesEditor({
                           result: e.target.value as CellState["result"],
                         })
                       }
+                      aria-label={`Đánh giá của ${s.full_name}`}
                       className="h-8 rounded-lg border border-border bg-background px-2 text-sm outline-none focus:border-ring"
                     >
                       <option value="">-</option>
@@ -1234,6 +1251,7 @@ export function GradesEditor({
                   <td>
                     <AutoGrowTextarea
                       bare
+                      aria-label={`Nhận xét của ${s.full_name}`}
                       value={c.commentCk}
                       onChange={(e) =>
                         setCell(s.id, { commentCk: e.target.value })

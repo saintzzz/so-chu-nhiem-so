@@ -81,6 +81,7 @@ export function SidebarNav({
                         <Link prefetch={false}
                           href={item.href}
                           onClick={onNavigate}
+                          aria-current={pathname === item.href ? "page" : undefined}
                           className={cn(
                             "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm hover:bg-sidebar-accent",
                             pathname === item.href
@@ -104,6 +105,7 @@ export function SidebarNav({
               <Link prefetch={false}
                 href={section.href ?? "#"}
                 onClick={onNavigate}
+                aria-current={pathname === section.href ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-sidebar-accent",
                   pathname === section.href

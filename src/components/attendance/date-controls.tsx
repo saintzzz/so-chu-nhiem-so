@@ -53,6 +53,7 @@ export function AttendanceDateNav({
           type="date"
           name={paramName}
           defaultValue={date}
+          aria-label={label}
           className={inputCls}
         />
         <Button type="submit" variant="outline" size="sm">
@@ -90,10 +91,15 @@ export function DashboardDateBar({
 }) {
   const extra = params ?? {};
   return (
-    <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-border bg-card px-3 py-2 shadow-[var(--shadow-sm-token)]">
+    <div
+      role="group"
+      aria-label="Chọn khoảng thời gian xem"
+      className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-border bg-card px-3 py-2 shadow-[var(--shadow-sm-token)]"
+    >
       <div
         className={cnWrap(mode === "day")}
         aria-label="Xem theo ngày"
+        role="group"
       >
         <Link
           prefetch={false}
@@ -113,6 +119,7 @@ export function DashboardDateBar({
             type="date"
             name="date"
             defaultValue={date}
+            aria-label="Ngày xem"
             className={inputCls}
           />
           <Button type="submit" variant="outline" size="sm">
@@ -132,6 +139,7 @@ export function DashboardDateBar({
         method="get"
         className={cnWrap(mode === "range")}
         aria-label="Xem theo khoảng ngày"
+        role="group"
       >
         {Object.entries(extra).map(([k, v]) => (
           <input key={k} type="hidden" name={k} value={v} />
@@ -142,6 +150,7 @@ export function DashboardDateBar({
           type="date"
           name="from"
           defaultValue={from}
+          aria-label="Từ ngày"
           className={inputCls}
         />
         <label className="text-sm text-muted-foreground">đến</label>
@@ -150,6 +159,7 @@ export function DashboardDateBar({
           type="date"
           name="to"
           defaultValue={to}
+          aria-label="Đến ngày"
           className={inputCls}
         />
         <Button type="submit" variant="outline" size="sm">
@@ -162,8 +172,8 @@ export function DashboardDateBar({
 
 function cnWrap(active: boolean): string {
   return active
-    ? "flex flex-wrap items-center gap-2 rounded-lg bg-primary-bg px-2 py-1"
-    : "flex flex-wrap items-center gap-2 px-2 py-1";
+    ? "flex flex-wrap items-center gap-2 rounded-lg bg-primary-bg px-2 py-1 ring-1 ring-primary/40"
+    : "flex flex-wrap items-center gap-2 px-2 py-1 opacity-80";
 }
 
 /** Chọn khoảng thời gian ?from=&to= cho các trang thống kê. */
@@ -190,6 +200,7 @@ export function AttendanceRangeNav({
         type="date"
         name="from"
         defaultValue={from}
+        aria-label="Từ ngày"
         className={inputCls}
       />
       <label className="text-sm text-muted-foreground">đến</label>
@@ -198,6 +209,7 @@ export function AttendanceRangeNav({
         type="date"
         name="to"
         defaultValue={to}
+        aria-label="Đến ngày"
         className={inputCls}
       />
       <Button type="submit" variant="outline" size="sm">

@@ -77,7 +77,8 @@ export function ApprovalsQueue({
         onClick={onApprove}
         disabled={pending || disabled}
         title="Duyệt"
-        className="rounded-md p-1.5 text-success hover:bg-success-bg disabled:opacity-40"
+        aria-label="Duyệt"
+        className="rounded-md p-2 text-success hover:bg-success-bg disabled:opacity-40"
       >
         <Check className="size-4" />
       </button>
@@ -86,7 +87,8 @@ export function ApprovalsQueue({
         onClick={onReject}
         disabled={pending}
         title="Từ chối / trả về"
-        className="rounded-md p-1.5 text-error hover:bg-error-bg disabled:opacity-40"
+        aria-label="Từ chối / trả về"
+        className="rounded-md p-2 text-error hover:bg-error-bg disabled:opacity-40"
       >
         <X className="size-4" />
       </button>

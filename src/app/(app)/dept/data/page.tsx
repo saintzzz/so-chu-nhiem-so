@@ -111,7 +111,7 @@ export default async function DeptDataPage() {
     <>
       <PageHeader
         section="Quản trị"
-        title="XI. Quản trị dữ liệu"
+        title="Quản trị dữ liệu"
         description="Kiểm soát số lượng bản ghi, tính toàn vẹn và xuất dữ liệu"
       />
 

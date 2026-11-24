@@ -167,7 +167,7 @@ export default async function DeptDashboardPage() {
           data={chartData}
         >
           {chartData.length ? (
-            <BarChart data={chartData} />
+            <BarChart data={chartData} emptyLabel="Chưa có điểm thi đua tháng này." />
           ) : (
             <p className="py-10 text-center text-sm text-muted-foreground">
               Chưa có dữ liệu thi đua.

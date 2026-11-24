@@ -175,12 +175,22 @@ export function BarChart({
   data,
   width = 560,
   height = 220,
+  emptyLabel = "Chưa có số liệu.",
 }: {
   data: { label: string; value: number }[];
   width?: number;
   height?: number;
+  /** Thông điệp khi chuỗi rỗng hoặc mọi giá trị = 0 (trục toàn số 0 trông như lỗi). */
+  emptyLabel?: string;
 }) {
   const pad = { top: 12, right: 12, bottom: 28, left: 36 };
+  if (data.length === 0 || data.every((d) => !d.value)) {
+    return (
+      <p className="flex h-40 items-center justify-center text-sm text-muted-foreground">
+        {emptyLabel}
+      </p>
+    );
+  }
   const max = Math.max(...data.map((d) => d.value), 1) * 1.15;
   const iw = width - pad.left - pad.right;
   const ih = height - pad.top - pad.bottom;

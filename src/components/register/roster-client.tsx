@@ -533,6 +533,7 @@ export function RosterClient({
             <select
               value={linkStudent}
               onChange={(e) => setLinkStudent(e.target.value)}
+              aria-label="Chọn học sinh cần liên kết"
               className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
             >
               <option value="">Chọn học sinh...</option>
@@ -557,6 +558,7 @@ export function RosterClient({
             <select
               value={linkParent}
               onChange={(e) => setLinkParent(e.target.value)}
+              aria-label="Chọn phụ huynh có sẵn"
               className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
             >
               <option value="">Tạo phụ huynh mới...</option>
@@ -586,6 +588,7 @@ export function RosterClient({
                 <select
                   value={newParentRel}
                   onChange={(e) => setNewParentRel(e.target.value)}
+                  aria-label="Quan hệ với học sinh"
                   className="rounded-md border border-border bg-background px-3 py-2 text-sm"
                 >
                   <option value="cha">Cha</option>

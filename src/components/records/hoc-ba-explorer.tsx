@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { DataTable } from "@/components/data-table";
 import { StatusBadge } from "@/components/status-badge";
 import { AutoGrowTextarea } from "@/components/ui/auto-grow-textarea";
+import { EmptyState } from "@/components/ui/empty-state";
+import { GraduationCap } from "lucide-react";
 import { sortByVietnameseName, fmtDateVN, formatDateTime } from "@/lib/utils";
 import type { YearEndBundle, YearEndDecision } from "@/lib/hocba";
 import type { YearRating, Promotion } from "@/lib/tt22";
@@ -521,7 +523,7 @@ export function HocBaDetail({
             </tr>
           ))}
           {bundle.subjectRows.length === 0 && (
-            <tr><td colSpan={4} className="py-8 text-center text-muted-foreground">Chưa có điểm.</td></tr>
+            <tr><td colSpan={4}><EmptyState variant="inline" icon={GraduationCap} title="Chưa có điểm." /></td></tr>
           )}
         </DataTable>
       </section>

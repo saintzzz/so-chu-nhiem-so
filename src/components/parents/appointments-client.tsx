@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { CalendarClock } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { DataTable } from "@/components/data-table";
 import { StatusBadge, FLOW_STATUS } from "@/components/status-badge";
 import { updateAppointmentStatus } from "@/app/(app)/parents/actions";
@@ -30,9 +32,10 @@ export function AppointmentsClient({ rows }: { rows: AppointmentRow[] }) {
 
   if (rows.length === 0) {
     return (
-      <div className="rounded-xl border border-border bg-card p-8 text-center text-sm text-muted-foreground shadow-[var(--shadow-sm-token)]">
-        Chưa có lịch hẹn trao đổi nào với phụ huynh.
-      </div>
+      <EmptyState
+        icon={CalendarClock}
+        title="Chưa có lịch hẹn trao đổi nào với phụ huynh."
+      />
     );
   }
 

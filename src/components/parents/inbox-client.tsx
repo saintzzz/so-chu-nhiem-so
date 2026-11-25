@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MessagesSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { cn, fmtDateTimeVN } from "@/lib/utils";
 import { olderMessagesPredicate } from "@/lib/chat";
 import { createClient } from "@/lib/supabase/client";
@@ -234,9 +236,10 @@ export function InboxClient({
 
   if (items.length === 0) {
     return (
-      <div className="rounded-xl border border-border bg-card p-8 text-center text-sm text-muted-foreground shadow-[var(--shadow-sm-token)]">
-        Chưa có tin nhắn phản hồi nào từ phụ huynh.
-      </div>
+      <EmptyState
+        icon={MessagesSquare}
+        title="Chưa có tin nhắn phản hồi nào từ phụ huynh."
+      />
     );
   }
 

@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { MessagesSquare } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { cn, formatDateTime } from "@/lib/utils";
 import { mergeChatMessages, olderMessagesPredicate } from "@/lib/chat";
 import { AutoGrowTextarea } from "@/components/ui/auto-grow-textarea";
@@ -145,9 +147,12 @@ export function ChatThread({
           </div>
         )}
         {items.length === 0 && (
-          <p className="text-sm text-muted-foreground">
-            Chưa có tin nhắn nào. Hãy bắt đầu cuộc trao đổi.
-          </p>
+          <EmptyState
+            variant="inline"
+            icon={MessagesSquare}
+            title="Chưa có tin nhắn nào."
+            description="Hãy bắt đầu cuộc trao đổi."
+          />
         )}
         {items.map((m) => {
           const mine = m.sender_id === meId;

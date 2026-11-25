@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronDown, ChevronUp, Minus, Plus, Save } from "lucide-react";
+import { BookOpen, ChevronDown, ChevronUp, Minus, Plus, Save } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { logAudit } from "@/lib/audit";
 import { StatusBadge, ATT_STATUS } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import { cn, sortByVietnameseName } from "@/lib/utils";
 import { AutoGrowTextarea } from "@/components/ui/auto-grow-textarea";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export interface PeriodEntry {
   id: string;
@@ -284,9 +285,10 @@ export function PeriodLogBoard({
       )}
 
       {entries.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card p-8 text-center text-sm text-muted-foreground shadow-[var(--shadow-sm-token)]">
-          Không có tiết học nào trong ngày này.
-        </div>
+        <EmptyState
+          icon={BookOpen}
+          title="Không có tiết học nào trong ngày này."
+        />
       ) : (
         <div className="overflow-hidden rounded-xl border border-border bg-card shadow-[var(--shadow-sm-token)]">
           <ul className="divide-y divide-border">

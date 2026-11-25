@@ -2,11 +2,13 @@
 
 import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { logAudit } from "@/lib/audit";
 import { ATT_STATUS } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import { AutoGrowTextarea } from "@/components/ui/auto-grow-textarea";
+import { EmptyState } from "@/components/ui/empty-state";
 import { downloadXlsxTemplate, parseSpreadsheet } from "@/lib/excel";
 import { cn, formatDateOnly, sortByVietnameseName } from "@/lib/utils";
 import type { AttendanceStatus } from "@/types";
@@ -354,8 +356,12 @@ export function DailyRoster({
             })}
             {rows.length === 0 && (
               <tr>
-                <td colSpan={5} className="py-8 text-center text-muted-foreground">
-                  Chưa có học sinh nào trong lớp.
+                <td colSpan={5}>
+                  <EmptyState
+                    variant="inline"
+                    icon={Users}
+                    title="Chưa có học sinh nào trong lớp."
+                  />
                 </td>
               </tr>
             )}

@@ -2,7 +2,9 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { Users } from "lucide-react";
 import { ClassChips } from "@/components/class-chips";
+import { EmptyState } from "@/components/ui/empty-state";
 import { StatusBadge } from "@/components/status-badge";
 import { AutoGrowTextarea } from "@/components/ui/auto-grow-textarea";
 import { sortByVietnameseName } from "@/lib/utils";
@@ -105,7 +107,7 @@ export default function HealthBoard({
           </thead>
           <tbody>
             {sorted.length === 0 && (
-              <tr><td colSpan={canWrite ? 7 : 6} className="px-4 py-8 text-center text-muted-foreground">Chưa có học sinh nào trong lớp.</td></tr>
+              <tr><td colSpan={canWrite ? 7 : 6}><EmptyState variant="inline" icon={Users} title="Chưa có học sinh nào trong lớp." /></td></tr>
             )}
             {sorted.map((s) => {
               const h = latestOf(s.id);

@@ -87,7 +87,7 @@ scripts/            # Asset download scripts
 - **Keyboard + ARIA in overlays:** command palettes/dialogs need ArrowUp/Down + Enter navigation, highlighted active item, `role=combobox/listbox` + `aria-activedescendant`.
 - **Horizontal scroll containment:** any `overflow-x-auto` container must also be `relative` - absolutely-positioned children (e.g. `sr-only` inputs) otherwise escape the clip and make the whole document scroll sideways on mobile.
 - **Form validation:** submit disabled while required fields are empty; invalid values show inline messages naming the field and constraint (e.g. "Điểm không hợp lệ ... (0-10)").
-- **Empty states:** every list/table must render a clear empty state (count + message), never a blank grid.
+- **Empty states:** every list/table must render a clear empty state (count + message), never a blank grid. Use the shared `EmptyState` (`src/components/ui/empty-state.tsx`) - `variant="inline"` inside table cells/embedded panels, `variant="card"` for standalone empty surfaces. Do not hand-roll bare muted-text empty rows on new surfaces.
 - **Instant paint:** every route group needs `loading.tsx` skeleton matching the typical page layout so navigation paints before server data arrives.
 - **Role boundaries:** visiting another role's route must redirect to that role's home - never leak data.
 

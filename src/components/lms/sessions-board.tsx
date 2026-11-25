@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
+import { ClipboardList } from "lucide-react";
 import { assignSession, closeSession } from "@/app/(app)/lms/actions";
+import { EmptyState } from "@/components/ui/empty-state";
 import { fmtDateTimeVN } from "@/lib/utils";
 
 export type ExamOpt = { id: string; title: string; subject_code: string | null; grade: number | null };
@@ -163,8 +165,12 @@ export function SessionsBoard({
             ))}
             {sessions.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-muted-foreground">
-                  Chưa có bài nào được giao.
+                <td colSpan={6}>
+                  <EmptyState
+                    variant="inline"
+                    icon={ClipboardList}
+                    title="Chưa có bài nào được giao."
+                  />
                 </td>
               </tr>
             )}

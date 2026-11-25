@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Check, Paperclip, X } from "lucide-react";
+import { Check, FileCheck, Paperclip, X } from "lucide-react";
 import { DataTable } from "@/components/data-table";
 import { createClient } from "@/lib/supabase/client";
 import { StatusBadge } from "@/components/status-badge";
 import { AutoGrowTextarea } from "@/components/ui/auto-grow-textarea";
+import { EmptyState } from "@/components/ui/empty-state";
 import { AiDraftButton } from "@/components/ai/ai-draft-button";
 import { formatDateTime } from "@/lib/utils";
 import { KhbdEditor, KhbdView } from "@/components/academics/khbd-fields";
@@ -482,13 +483,16 @@ export function LessonPlanBoard({
         ))}
         {plans.length === 0 && (
           <tr>
-            <td
-              colSpan={mode === "teacher" ? 7 : 9}
-              className="py-8 text-center text-muted-foreground"
-            >
-              {mode === "teacher"
-                ? "Chưa có giáo án nào - nộp giáo án đầu tiên ở form trên."
-                : "Không có giáo án nào đang chờ duyệt."}
+            <td colSpan={mode === "teacher" ? 7 : 9}>
+              <EmptyState
+                variant="inline"
+                icon={FileCheck}
+                title={
+                  mode === "teacher"
+                    ? "Chưa có giáo án nào - nộp giáo án đầu tiên ở form trên."
+                    : "Không có giáo án nào đang chờ duyệt."
+                }
+              />
             </td>
           </tr>
         )}

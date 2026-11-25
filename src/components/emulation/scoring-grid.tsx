@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Save } from "lucide-react";
+import { Save, Trophy } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { cn } from "@/lib/utils";
 
 export interface ScoreCell {
@@ -125,9 +126,10 @@ export function ScoringGrid({
 
   if (criteria.length === 0 || classes.length === 0) {
     return (
-      <div className="rounded-xl border border-border bg-card p-8 text-center text-sm text-muted-foreground shadow-[var(--shadow-sm-token)]">
-        Chưa có tiêu chí thi đua hoặc lớp học nào.
-      </div>
+      <EmptyState
+        icon={Trophy}
+        title="Chưa có tiêu chí thi đua hoặc lớp học nào."
+      />
     );
   }
 

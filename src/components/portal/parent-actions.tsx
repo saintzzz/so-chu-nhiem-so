@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CalendarClock, MessageSquare, ClipboardList } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { StatusBadge } from "@/components/status-badge";
 import { fmtDateVN } from "@/lib/utils";
 import { AutoGrowTextarea } from "@/components/ui/auto-grow-textarea";
@@ -203,9 +204,11 @@ export function ParentActions({
           </div>
         )}
         {messages.length === 0 ? (
-          <p className="py-4 text-center text-sm text-muted-foreground">
-            Chưa có tin nhắn nào.
-          </p>
+          <EmptyState
+            variant="inline"
+            icon={MessageSquare}
+            title="Chưa có tin nhắn nào."
+          />
         ) : (
           <ul className="space-y-3">
             {messages.map((m) => (

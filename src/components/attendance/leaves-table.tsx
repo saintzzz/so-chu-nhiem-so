@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { CalendarCheck } from "lucide-react";
 import { ATT_STATUS, StatusBadge } from "@/components/status-badge";
+import { EmptyState } from "@/components/ui/empty-state";
 import { cn, formatDateOnly } from "@/lib/utils";
 import type { AttendanceStatus } from "@/types";
 
@@ -109,11 +111,12 @@ export function LeavesTable({ rows }: { rows: LeaveRow[] }) {
             ))}
             {filtered.length === 0 && (
               <tr>
-                <td
-                  colSpan={6}
-                  className="py-8 text-center text-muted-foreground"
-                >
-                  Không có lượt vắng / đi muộn nào phù hợp bộ lọc.
+                <td colSpan={6}>
+                  <EmptyState
+                    variant="inline"
+                    icon={CalendarCheck}
+                    title="Không có lượt vắng / đi muộn nào phù hợp bộ lọc."
+                  />
                 </td>
               </tr>
             )}

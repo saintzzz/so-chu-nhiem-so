@@ -50,7 +50,10 @@ export async function proxy(request: NextRequest) {
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml" ||
     pathname === "/llms.txt" ||
-    pathname === "/logo.png";
+    pathname === "/logo.png" ||
+    // IndexNow key files phai public - verifier fetch key de xac thuc
+    // submissions; redirect /login khien moi ping that bai.
+    pathname === "/045f5ede8ae0dee57409f7b05cacb3ed.txt";
   // CR-113: /mua cong khai - trang ban hang (rewrite sang vieschool-content)
   const isPublicMua = pathname === "/mua";
   // /legal cong khai - trang login link sang; bi chan thi khach khong doc

@@ -35,8 +35,39 @@ Disallow: /
 User-agent: Google-Extended
 Disallow: /
 
-# Bot thuong van duoc index landing
+# Bot thuong van duoc index landing - tru cac route sau login (proxy redirect
+# /login -> lang phi crawl budget + dong "Page with redirect" trong GSC)
+# va cong tuyen sinh /apply (da noindex). Public: /, /guides*, /mua, /legal*.
 User-agent: *
 Allow: /
+Disallow: /login
+Disallow: /apply
+Disallow: /api/
+Disallow: /portal
+Disallow: /studio-print
+Disallow: /academics
+Disallow: /activities
+Disallow: /attendance
+Disallow: /competency
+Disallow: /conduct
+Disallow: /counseling
+Disallow: /dashboard
+Disallow: /dept
+Disallow: /emulation
+Disallow: /finance
+Disallow: /library
+Disallow: /lms
+Disallow: /meals
+Disallow: /movements
+Disallow: /notifications
+Disallow: /parents
+Disallow: /profile
+Disallow: /records
+Disallow: /register
+Disallow: /safety
+Disallow: /schedule
+Disallow: /school
+Disallow: /studio
+Disallow: /team
 
 Sitemap: https://sochunhiem.vieschool.com/guides/sitemap.xml

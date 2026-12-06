@@ -59,7 +59,6 @@ const W5 = {
   transport: ["bus", "train", "plane", "motorbike", "bicycle", "ship"],
   festivals: ["Tet", "Mid-Autumn Festival", "Christmas", "Children's Day"],
 };
-const allOf = (bank) => Object.values(bank).flat();
 const otherThemes = (bank, theme) => Object.entries(bank).filter(([k]) => k !== theme).flatMap(([, v]) => v);
 
 // odd one out - kinh dien de TA tieu hoc
@@ -72,10 +71,6 @@ function* oddOneOut(r, bank, stdId, grade, n) {
     const opts = [...words, odd].sort(() => r() - 0.5);
     yield Q(stdId, grade, "biet", mc(`Từ nào khác loại trong nhóm: ${opts.join(", ")}?`, opts, opts.indexOf(odd)));
   }
-}
-// fill blank voi cau truc
-function* fillBlank(r, stdId, grade, items) {
-  for (const it of items) yield it;
 }
 const FB = (stdId, grade, level, stem, correct, wrongs, sol) =>
   Q(stdId, grade, level, { stem, qtype: "multiple_choice", answer: { correct: "A" }, solution: sol });

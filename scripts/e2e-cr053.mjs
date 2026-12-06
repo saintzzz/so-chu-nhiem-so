@@ -24,7 +24,6 @@ const env = Object.fromEntries(
 const admin = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY);
 
 const CLS_8A2 = "5f4a074f-1032-49dd-ad56-a70c63c5a6c2";
-const CLS_9A3 = "c29f4d6b-b9a1-4cce-86ce-9b1b548db6b9"; // lop cua huynq (cross-class)
 
 const results = [];
 const ok = (n, p, note = "") => { results.push({ n, p }); console.log(`${p ? "PASS" : "FAIL"} ${n}${note ? " - " + note : ""}`); };

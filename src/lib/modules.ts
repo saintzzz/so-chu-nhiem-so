@@ -62,9 +62,6 @@ export const SUITES = [
     modules: ["tich_hop"],
   },
 ] as const;
-export type SuiteKey = (typeof SUITES)[number]["key"];
-export const suiteOf = (m: ModuleKey): SuiteKey | null =>
-  SUITES.find((s) => (s.modules as readonly string[]).includes(m))?.key ?? null;
 
 // Set cac module bi TAT cua truong hien tai. Dedupe theo request.
 export const disabledModules = cache(async (): Promise<Set<string>> => {

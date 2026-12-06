@@ -89,11 +89,3 @@ export const QTYPE_LABEL: Record<string, string> = {
   short_answer: "Trả lời ngắn",
   essay: "Tự luận",
 };
-
-/** Tỷ lệ điểm theo CV 7991: TN 3.0 - Đ/S 2.0 - TL ngắn 2.0 - Tự luận 3.0 */
-export const QTYPE_POINTS: Record<string, number> = {
-  multiple_choice: 3,
-  true_false_4: 2,
-  short_answer: 2,
-  essay: 3,
-};

@@ -38,14 +38,6 @@ export interface School {
   org_unit_id: string | null;
 }
 
-export interface OrgUnit {
-  id: string;
-  type: "so" | "phong" | "ubnd";
-  name: string;
-  parent_id: string | null;
-  province: string | null;
-}
-
 export interface Campus {
   id: string;
   school_id: string;
@@ -136,41 +128,6 @@ export interface Grade {
   result: "dat" | "chua_dat" | null;
   comment: string | null;
   level: "T" | "H" | "C" | null;
-}
-
-/** Đánh giá NLPC tiểu học - 15 thuộc tính theo mẫu CSDL ngành. */
-export type NlpcAttribute =
-  | "nlc_tuchu"
-  | "nlc_giaotiep"
-  | "nlc_gqvd"
-  | "nldt_ngonngu"
-  | "nldt_tinhtoan"
-  | "nldt_khoahoc"
-  | "nldt_congnghe"
-  | "nldt_tinhoc"
-  | "nldt_thammi"
-  | "nldt_thechat"
-  | "pc_yenuoc"
-  | "pc_nhanai"
-  | "pc_chamchi"
-  | "pc_trungthuc"
-  | "pc_trachnhiem";
-
-export interface CompetencyEvaluation {
-  id: string;
-  student_id: string;
-  term: string;
-  attribute_code: NlpcAttribute;
-  level: "T" | "H" | "C" | null;
-}
-
-export interface ConductRecord {
-  id: string;
-  student_id: string;
-  type: "vi_pham" | "khen_thuong" | "nhan_xet";
-  content: string;
-  points: number;
-  date: string;
 }
 
 export interface Incident {

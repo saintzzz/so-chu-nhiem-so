@@ -29,9 +29,6 @@ export const STAFF_ROLES: Role[] = [
   "admin",
 ];
 
-/** Vai trò lãnh đạo cấp trường (BGH + PHT phụ trách cơ sở). */
-export const SCHOOL_LEADER_ROLES: Role[] = ["bgh", "pht"];
-
 // CR-038: helpers pure nam o src/lib/roles.ts (client-safe) - re-export.
 export { CONCURRENT_ELIGIBLE, effectiveRoles, hasRole, hasAnyRole } from "@/lib/roles";
 import { hasAnyRole } from "@/lib/roles";

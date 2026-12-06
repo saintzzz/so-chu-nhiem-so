@@ -511,19 +511,6 @@ export async function bulkSetQuestionReviewState(
   return { ok: true, count: n };
 }
 
-export async function listQuestionsChunk(offset: number) {
-  const err = await featErr("studio.questions");
-  if (err) return { error: err };
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("tvc_questions")
-    .select(QUESTION_LIST_COLS)
-    .order("created_at", { ascending: false })
-    .range(offset, offset + 999);
-  if (error) return { error: "Không tải được câu hỏi." };
-  return { rows: data ?? [] };
-}
-
 /**
  * R16: tim/loc ngan hang phia server thay vi keo toan bo ve client.
  * Keyset (created_at,id) - offset pagination khong on dinh khi co insert.

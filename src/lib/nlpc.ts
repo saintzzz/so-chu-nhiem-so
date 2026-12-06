@@ -16,9 +16,3 @@ export const NLPC_ATTRIBUTES = [
   { group: "Phẩm chất", code: "pc_trungthuc", label: "Trung thực" },
   { group: "Phẩm chất", code: "pc_trachnhiem", label: "Trách nhiệm" },
 ] as const;
-
-export const NLPC_LEVEL_LABELS: Record<string, string> = {
-  T: "Tốt",
-  H: "Hoàn thành",
-  C: "Chưa hoàn thành",
-};

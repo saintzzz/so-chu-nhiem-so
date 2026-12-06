@@ -113,11 +113,3 @@ ${hand(hDeg, 40, 4)}${hand(mDeg, 58, 2.5)}
     }
   }
 }
-
-/** Parse mo ta figure tu media entry hoac null */
-export function parseFigure(v: unknown): FigureSpec | null {
-  if (!v || typeof v !== "object") return null;
-  const o = v as Record<string, unknown>;
-  if (typeof o.kind !== "string") return null;
-  return o as unknown as FigureSpec;
-}

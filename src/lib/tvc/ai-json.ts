@@ -43,12 +43,6 @@ export function extractJson<T = unknown>(text: string): T | null {
   return null;
 }
 
-export interface GenResult {
-  doc: DocContent | null;
-  provider: string | null;
-  usedFallback: boolean;
-}
-
 /** Validate tối thiểu cấu trúc DocContent trả từ model. */
 export function isDocContent(v: unknown): v is DocContent {
   const d = v as DocContent;

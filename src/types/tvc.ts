@@ -32,15 +32,6 @@ export interface CurriculumStandard {
   school_id?: string | null;
 }
 
-export interface TextbookLesson {
-  id: string;
-  standard_id: string;
-  textbook_set: "ket_noi" | "chan_troi" | "canh_dieu";
-  lesson_title: string;
-  period_no: number | null;
-  week_no: number | null;
-}
-
 export type MaterialStatus =
   | "draft"
   | "personal"
@@ -127,42 +118,6 @@ export interface MatrixCell {
   qtype: QType;
   count: number;
   points: number;
-}
-
-export interface Matrix {
-  id: string;
-  owner_id: string;
-  title: string;
-  subject_code: string | null;
-  grade: number | null;
-  framework: string;
-  total_points: number;
-  duration_min: number;
-  cells: MatrixCell[];
-  spec: SpecRow[];
-  created_at: string;
-}
-
-export interface SpecRow {
-  standard_id: string;
-  standard_code?: string;
-  requirement: string;
-  level: QLevel;
-  qtype: QType;
-  count: number;
-  points: number;
-}
-
-export interface Exam {
-  id: string;
-  owner_id: string;
-  matrix_id: string | null;
-  title: string;
-  subject_code: string | null;
-  grade: number | null;
-  total_points: number;
-  config: Record<string, unknown>;
-  created_at: string;
 }
 
 export interface ExamQuestion extends Question {

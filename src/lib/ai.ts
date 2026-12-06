@@ -569,7 +569,3 @@ export async function generateText(
 ): Promise<string | null> {
   return (await generateTextDetailed(prompt, opts)).text;
 }
-
-export function aiProvider(): AiProvider | null {
-  return getAiConfig()?.provider ?? null;
-}
